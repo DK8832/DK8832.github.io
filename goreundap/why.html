@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-7kakyMGc+qWP2V7bColyU+9vtxj2/7QKLPj7+mruFfY='; script-src 'sha256-MguQIs8chjRi/dwTP/SyX0Je+HPTj+7nSO/ise1RCPU='; img-src data:; base-uri 'none'; form-action 'none'">
+<title>프롬프트를 개선해야 하는 이유 · 고른답</title>
+
+
+<meta name="robots" content="noindex,nofollow"><style>*{box-sizing:border-box}
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#15203e;--blue:#414de1;--low:#566886;--sea:#007762;--rule:#e1e6f2}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 54% 54% at 25% 8%,#e9eeff,transparent),radial-gradient(ellipse 46% 45% at 80% 14%,#e3f7f5,transparent),#f6f8fd;word-break:keep-all}
+.sprites{position:absolute;width:0;height:0;overflow:hidden}
+header,main{width:min(92%,1090px);margin:auto}
+header,.brand,.home,.tags,.tags span,.kicker,.source,.source a,.metric{display:flex;align-items:center}
+header{min-height:70px;gap:18px}
+header>span{color:#5d6b88;border-left:1px solid #cdd5e7;padding-left:17px;font-size:14px}
+.brand{font-size:23px;font-weight:850;letter-spacing:-.06em;color:#121c36;gap:10px}
+.home{margin-left:auto;gap:9px;background:white;border-radius:12px;padding:9px 14px;font-weight:700;font-size:14px;border:1px solid #dce2fa;color:var(--blue)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #7780fc;outline-offset:3px}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+svg:not(.brand svg){width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.hero{text-align:center;margin:20px 0 30px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,3.2vw,45px);letter-spacing:-.067em;line-height:1.28;font-weight:820}
+em{white-space:nowrap;font-style:normal;color:var(--blue)}
+.tags{justify-content:center;flex-wrap:wrap;gap:10px;margin-top:19px}
+.tags span{background:#ffffffc7;border-radius:22px;box-shadow:0 2px 9px #22396d07;border:1px solid #e4e9fa;color:#354770;font-size:14px;font-weight:650;gap:6px;padding:6px 13px}
+.tags svg{color:var(--blue)}
+.tags span:nth-child(n+3) svg{color:var(--sea)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{--tone:var(--blue);--tint:#edf0ff;display:flex;flex-direction:column;background:white;border-radius:22px;border:1px solid #dfe5f4;padding:22px 26px 18px;box-shadow:0 6px 22px #28336406;min-width:0}
+.paper{--tone:var(--sea);--tint:#e2f7f2}
+.kicker,.source{justify-content:space-between;color:var(--low);font-size:13px;gap:8px}
+.kicker b{display:inline-block;border-radius:7px;background:var(--tint);color:var(--tone);font-size:13px;font-weight:750;padding:3px 8px}
+h2{font-weight:770;letter-spacing:-.05em;line-height:1.33;margin:11px 0 14px;font-size:clamp(19px,1.85vw,23px)}
+.select{display:flex;padding:4px;background:#f1f4f9;border-radius:12px;gap:2px}
+button{font:inherit;letter-spacing:-.038em;font-size:14px;color:#596988;border:1px solid transparent;padding:7px 1px;line-height:1.3;flex:1;border-radius:9px;background:none;cursor:pointer;font-weight:600}
+button:hover{color:var(--tone)}
+button[aria-pressed=true]{color:var(--tone);background:white;border-color:#e3e8f4;box-shadow:0 2px 5px #23355810;font-weight:750}
+.metric{gap:12px;margin:19px 0 13px;line-height:1.18}
+.metric strong{font-size:35px;letter-spacing:-.055em;line-height:1.2;color:var(--tone);font-weight:790}
+.metric span{font-size:14px;color:var(--low);font-weight:600}
+.line{display:grid;align-items:center;gap:12px;grid-template-columns:57px minmax(0,1fr) 58px;font-size:14px;color:#536481;font-weight:630}
+.line+.line{margin-top:9px}
+.line b{text-align:right;font-size:16px}
+.active{color:var(--tone)}
+progress{appearance:none;-webkit-appearance:none;border:0;width:100%;height:15px;border-radius:5px;display:block;background:#f0f3f9;overflow:hidden}
+progress::-webkit-progress-bar{background:#f0f3f9}
+progress::-webkit-progress-value{background:#b7c4dd;border-radius:5px}
+progress::-moz-progress-bar{background:#b7c4dd;border-radius:5px}
+.active progress::-webkit-progress-value{background:var(--tone)}
+.active progress::-moz-progress-bar{background:var(--tone)}
+.desc{font-size:14px;margin:15px 0 17px;color:#31446a;font-weight:550}
+.source{font-size:13px;margin-top:auto;border-top:1px solid var(--rule);padding-top:14px}
+.source a{gap:3px;flex:none;color:var(--tone);font-weight:690}
+.source svg{max-width:14px;max-height:14px}
+@media(max-width:980px){.card{padding:19px}output{min-width:115px;font-size:19px;padding:17px 6px}.kicker,.source{font-size:12px}.select button{font-size:13px}}
+@media(max-width:795px){
+header>span{display:none}.brand{font-size:21px}.brand svg{width:31px;height:31px}
+header,main{width:min(92%,565px)}header{min-height:60px}.home{font-size:13px;padding:7px 12px}
+.hero{margin:17px 0 21px}.hero h1{font-size:clamp(22px,5vw,29px);text-wrap:balance}.hero br{display:none}
+.tags{display:grid;grid-template-columns:repeat(2,auto);gap:6px;margin-top:15px}.tags span{justify-content:center;font-size:12px}
+.pair{grid-template-columns:minmax(0,1fr);gap:14px}
+
+.card{border-radius:18px}.metric strong{font-size:31px}.desc{margin-bottom:13px}.source{padding-top:12px}
+.kicker span{text-align:right}
+}
+@media(max-width:420px){.card{padding:16px}.select button{font-size:12px}.kicker b{font-size:12px}.line{gap:8px;grid-template-columns:47px 1fr 52px;font-size:13px}.line b{font-size:14px}.metric span{font-size:13px}.source{align-items:flex-start}.source a{font-size:12px}.metric strong{font-size:28px}.tags span{padding:6px 8px}}
+output{background:#dff7ee;color:#00725c;text-align:center;font-weight:770}
+output.neutral{background:#f0f3fa;color:#526382}
+aside{font-size:13px;text-align:center;color:var(--low);padding:16px 0 28px}
+.paper .line{grid-template-columns:77px minmax(0,1fr) 60px}
+.scenario{margin-top:19px}
+.scenarioTop,.steps h3,.receipt,.steps li{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.scenarioTop{margin:0 0 16px}
+.scenario h2{font-size:22px;margin:7px 0 0}
+.scenarioTop .select{width:min(36%,320px)}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.steps{padding:17px 20px;border-radius:16px;background:#f5f7fb;--ink:#425373;--bubble:#e3eaf4}
+.steps.improved{background:#eff2ff;--ink:#3a48c6;--bubble:#dce2ff}
+.steps h3{margin:0 0 12px;font-size:16px;color:var(--ink)}
+.steps h3 strong{font-size:18px;flex-shrink:0}
+.steps ol{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;gap:7px}
+.steps li{counter-increment:step;justify-content:flex-start;align-items:flex-start;gap:10px;font-size:14px}
+.steps li:before{content:counter(step);color:var(--ink);background:var(--bubble);font-size:12px;font-weight:730;border-radius:50%;width:23px;height:23px;flex:none;display:grid;place-items:center;margin:6px 0}
+.steps li div{border:1px solid #e8ecf6;background:white;padding:8px 12px;border-radius:3px 12px 12px 12px;max-width:95%}
+.steps li b{font-size:12px;color:var(--ink);margin-right:9px}
+.steps.improved li b{display:block;margin-bottom:3px}
+.receipt{margin-top:16px;padding:0 3px}
+.receipt span{display:block;margin-top:3px;font-size:14px;color:#586885}
+.receipt strong{font-size:16px;color:#223564}
+.receipt output{font-size:19px;padding:12px 20px;min-width:150px;border-radius:13px}
+.scenario p{margin-top:15px;padding-top:12px;border-top:1px solid var(--rule);color:var(--low);font-size:13px}
+.scenario p a{display:inline-flex;align-items:center;gap:3px;color:var(--blue);font-weight:680}
+.scenario p svg{width:14px;height:14px}
+@media(max-width:795px){
+ .scenarioTop,.receipt{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .scenarioTop .select{width:100%}
+ .scenario h2{font-size:19px}
+ .compare{grid-template-columns:minmax(0,1fr);gap:10px}
+ .steps{padding:14px}
+ .steps h3,.receipt strong{font-size:14px}
+ .steps h3 strong{font-size:16px}
+ .steps li{font-size:13px}
+ .receipt span{font-size:13px}
+ .receipt output{font-size:17px;padding:9px}
+}
+@media(max-width:420px){
+ .paper .line{grid-template-columns:74px minmax(0,1fr) 48px}
+ .steps li div{max-width:calc(100% - 34px)}
+ #studies button,#cases button{font-size:11.5px;word-break:keep-all}
+ .steps{padding:11px}
+ .steps:not(.improved) b{display:block}
+}
+</style></head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+ <symbol viewBox="0 0 24 24" id="up"><path d="M4 17l6-6 4 3 7-9M14 5h7v7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="chat"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-6 4V7a3 3 0 0 1 3-3ZM8 9h8m-8 4h4"/></symbol>
+ <symbol viewBox="0 0 24 24" id="clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol viewBox="0 0 24 24" id="credit"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12c0 4.7 16 4.7 16 0V6M4 12c0 4.7 16 4.7 16 0"/></symbol>
+ <symbol viewBox="0 0 24 24" id="arrow"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+ <symbol viewBox="0 0 24 24" id="spark"><path d="m10 4 2.6 6.4L19 13l-6.4 2.6L10 22l-2.6-6.4L1 13l6.4-2.6L10 4ZM19 2v5m-2.5-2.5h5"/></symbol>
+</defs></svg>
+<header><a class="brand" href="./index.html" aria-label="고른답 홈"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#414fea"/><g stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M9 11h18M9 18h18M9 25h11"/></g><circle cx="26.8" cy="25" r="2.2" fill="#adffcb"/></svg>고른답</a><span>프롬프트를 개선해야 하는 이유</span><a class="home" href="./index.html">변환하러 가기 <span aria-hidden="true">→</span></a></header>
+<main>
+ <section class="hero">
+  <h1>프롬프트를 다듬으면 <em>답변의 질</em>을 높이고<br> <em>시간과 크레딧</em>도 아낄 수 있어요</h1>
+  <div class="tags">
+   <span><svg><use href="#up"/></svg>답변 품질 향상</span>
+   <span><svg><use href="#chat"/></svg>재질문 감소</span>
+   <span><svg><use href="#clock"/></svg>작업 시간 단축</span>
+   <span><svg><use href="#credit"/></svg>크레딧 절약</span>
+  </div>
+ </section>
+ <div class="pair">
+  <section class="card own">
+   <div class="kicker"><b>고른답 실험</b><span>같은 AI · 100점 만점</span></div>
+   <h2>같은 AI에 질문만 바꿔 봤어요</h2>
+   <div class="select" id="cases" role="group" aria-label="검증 질문 유형">
+    <button aria-pressed="true">기존 18개</button><button aria-pressed="false">조건 적음</button><button aria-pressed="false">조건 많음</button><button aria-pressed="false">추가 24개</button>
+   </div>
+   <div class="results" id="experiment" aria-live="polite" aria-atomic="true">
+    <div class="metric"><strong>+19.2점</strong><span>평균 답변 점수 차이</span></div>
+    <div class="line"><span>원문</span><progress max="100" value="78.6" aria-label="원문 평균"></progress><b>78.6점</b></div>
+    <div class="line active"><span>고른답</span><progress max="100" value="97.8" aria-label="고른답 평균"></progress><b>97.8점</b></div>
+    <p class="desc">18개 중 12개 상승 · 5개 동점 · 1개 하락</p>
+   </div>
+   <div class="source"><span>출처를 가리고 같은 AI가 두 번 채점</span></div>
+  </section>
+  <section class="card paper">
+   <div class="kicker"><b>외부 연구</b><span id="studyInfo">SCAN · 긴 명령을 동작으로 바꾸기</span></div>
+   <h2 id="studyTitle">긴 명령을 작은 일로 나눈다면?</h2>
+   <div class="select" id="studies" role="group" aria-label="외부 연구 사례">
+    <button aria-pressed="true">명령 분해</button><button aria-pressed="false">산술 문제</button><button aria-pressed="false">문장형 수학</button><button aria-pressed="false">초보자 교육</button>
+   </div>
+   <div class="results" id="research" aria-live="polite" aria-atomic="true">
+    <div class="metric"><strong>+83.5%p</strong><span>긴 명령 과제 정답률 차이</span></div>
+    <div class="line"><span>단계 풀이</span><progress max="100" value="16.2" aria-label="단계 풀이"></progress><b>16.2%</b></div>
+    <div class="line active"><span>분해 후 풀이</span><progress max="100" value="99.7" aria-label="분해 후 풀이"></progress><b>99.7%</b></div>
+    <p class="desc">긴 지시를 짧은 명령으로 나눈 뒤 순서대로 풀었어요.</p>
+   </div>
+   <div class="source"><span id="studyNote">code-davinci-002 · 특정 과제의 결과</span><a id="studyLink" href="https://arxiv.org/pdf/2205.10625#page=6" target="_blank" rel="noopener noreferrer"><span>Zhou 외 · 표 8</span> <svg><use href="#arrow"/></svg></a></div>
+  </section>
+ </div>
+ <section class="card scenario">
+  <div class="scenarioTop">
+   <div>
+    <div class="kicker"><b>예시 · 거래처에 납기 지연 메일 쓰기</b></div>
+    <h2>첫 답변을 받고 몇 번 더 물어보나요?</h2>
+   </div>
+   <div class="select" id="retry" role="group" aria-label="평소 첫 질문 이후 수정 요청 횟수">
+    <button aria-pressed="false">0번</button><button aria-pressed="false">1번</button><button aria-pressed="true">2번</button><button aria-pressed="false">3번</button>
+   </div>
+  </div>
+  <div class="compare" aria-live="polite" aria-atomic="true">
+   <section class="steps">
+    <h3><span>AI에 바로 질문</span><strong id="total">총 3회</strong></h3>
+    <ol id="usual"><li>납기 지연 메일 써 줘.</li><li>제목도 넣어 줘.</li><li>좀 더 정중하게 써 줘.</li></ol>
+   </section>
+   <section class="steps improved">
+    <h3><span>고른답으로 다듬고 질문</span><strong>총 2회</strong></h3>
+    <ol><li><div><b>고른답에서 변환</b><span>납기 지연 메일 써 줘.</span></div></li>
+     <li><div><b>다듬은 질문을 AI에 전송</b><span id="rewritten">거래처에 보낼 납기 지연 메일을 제목과 본문으로 나눠 정중하게 써 줘.</span></div></li></ol>
+   </section>
+  </div>
+  <div class="receipt"><div><strong id="formula">첫 질문 1회 + 수정 2회 → 변환 1회 + 질문 1회</strong><span id="insight">수정 두 번을 줄이고 변환 한 번을 추가했어요.</span></div>
+   <output id="saving" aria-live="polite">요청 1회 감소</output></div>
+  <p>AI에 한 번 보내면 요청 1회로 셉니다. 변환 후 첫 답변으로 작업을 마쳤다고 가정한 예시예요. 긴 답변은 크레딧이 더 들 수 있어요. <a href="https://arxiv.org/abs/2506.07142" target="_blank" rel="noopener noreferrer">관련 연구 <svg><use href="#arrow"/></svg></a></p>
+ </section>
+ <aside>효과는 과제와 모델에 따라 달라요. 고른답 실험에서는 시간이나 크레딧 절감량을 측정하지 않았어요.</aside>
+</main>
+<script>{
+ 'use strict'
+ const $=id=>document.getElementById(id)
+ function choose(id,render){
+  const btns=Array.from($(id).querySelectorAll('button'))
+  btns.forEach((btn,i)=>btn.addEventListener('click',()=>{
+   btns.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+   render(i)
+  }))
+  render(btns.findIndex(b=>b.getAttribute('aria-pressed')==='true'))
+ }
+ function chart(id,raw,after,diff,unit,title,note,labels){
+  const root=$(id)
+  root.querySelector('.metric strong').textContent=id==='research'&&labels[0]==='교육 전'?'약 '+diff.toFixed(0)+'%p':'+'+diff.toFixed(1)+unit+(unit==='%'?'p':'')
+  root.querySelector('.metric span').textContent=title
+  root.querySelector('.desc').textContent=note
+  root.querySelectorAll('.line').forEach((line,i)=>{
+   const v=i?after:raw,bar=line.querySelector('progress')
+   bar.value=v
+   bar.setAttribute('aria-label',labels[i])
+   line.querySelector('span').textContent=labels[i]
+   line.querySelector('b').textContent=v.toFixed(1)+unit
+  })
+ }
+ // Rounded separately from the means of paired differences in the held-out report.
+ const samples=[
+  [78.6,97.8,19.2,'18개 중 12개 상승 · 5개 동점 · 1개 하락'],
+  [69.4,96.1,26.7,'9개 중 8개 상승 · 1개 동점 · 0개 하락'],
+  [87.8,99.4,11.7,'9개 중 4개 상승 · 4개 동점 · 1개 하락'],
+  [92.3,98.8,6.5,'24개 중 10개 상승 · 13개 동점 · 1개 하락']
+ ]
+ choose('cases',i=>{
+  const [a,b,d,s]=samples[i]
+
+  chart('experiment',a,b,d,'점','평균 답변 점수 차이',s,['원문','고른답'])
+ })
+ const rope='https://arxiv.org/html/2409.08775v3'
+ const math='https://papers.nips.cc/paper_files/paper/2022/hash/8bb0d291acd4acf06ef112099c16f326-Abstract-Conference.html'
+ const scan='https://arxiv.org/pdf/2205.10625#page=6'
+ const studies=[
+  {values:[16.2,99.7],head:'긴 명령을 작은 일로 나눈다면?',info:'SCAN · 긴 명령을 동작으로 바꾸기',metric:'긴 명령 과제 정답률 차이',desc:'긴 지시를 짧은 명령으로 나눈 뒤 순서대로 풀었어요.',labels:['단계 풀이','분해 후 풀이'],link:scan,credit:'Zhou 외 · 표 8',note:'code-davinci-002 · 특정 과제의 결과'},
+  ...['MultiArith','GSM8K'].map((name,j)=>({values:j?[10.4,40.7]:[17.7,78.7],head:'단계별로 풀도록 요청한다면?',info:'InstructGPT · '+name,metric:'수학 정답률 차이',desc:'같은 모델에 문제를 단계별로 풀라는 지시를 추가했어요.',labels:['기본','단계별'],link:math,credit:'Kojima 외 · 2022',note:'특정 수학 과제의 실험 결과'})),
+  {values:[21.9,40.9],head:'필요한 조건을 더 잘 전한다면?',info:'요구사항 교육 · 초보자 15명',metric:'교육 전후 상승 폭',desc:'필요한 조건을 적는 능력과 AI 결과물의 종합 점수',labels:['교육 전','교육 후'],link:rope,credit:'ROPE · 2025',note:'참여자 30명 중 요구사항 교육을 받은 그룹'}
+ ]
+ choose('studies',i=>{
+  const s=studies[i], [a,b]=s.values
+  $('studyTitle').textContent=s.head
+  $('studyInfo').textContent=s.info
+  chart('research',a,b,b-a,'%',s.metric,s.desc,s.labels)
+  $('studyLink').href=s.link
+  $('studyLink').querySelector('span').textContent=s.credit
+  $('studyNote').textContent=s.note
+ })
+ const turns=['납기 지연 메일 써 줘.','제목도 넣어 줘.','좀 더 정중하게 써 줘.','미정인 날짜는 약속하지 마.']
+ const rewrite=[
+  '거래처에 바로 보낼 납기 지연 안내 메일을 써 줘.',
+  '거래처에 보낼 납기 지연 메일을 제목과 본문으로 나눠 써 줘.',
+  '거래처에 보낼 납기 지연 메일을 제목과 본문으로 나눠 정중하게 써 줘.',
+  '거래처에 보낼 납기 지연 메일을 제목과 본문으로 나눠 정중하게 써 줘. 확정되지 않은 날짜는 약속하지 마.'
+ ]
+ choose('retry',i=>{
+  $('usual').replaceChildren(...turns.slice(0,i+1).map((s,n)=>{
+    const li=document.createElement('li'),box=document.createElement('div'),strong=document.createElement('b'),txt=document.createElement('span')
+    strong.textContent=n?'수정 요청 '+n:'첫 질문'
+    txt.textContent=s
+    box.append(strong,txt);li.append(box)
+    return li
+  }))
+  $('rewritten').textContent=rewrite[i]
+  $('total').textContent='총 '+(1+i)+'회'
+  $('formula').textContent='첫 질문 1회'+(i?' + 수정 '+i+'회':'')+' → 변환 1회 + 질문 1회'
+  $('insight').textContent=['한 번에 끝나는 일은 직접 물어보는 편이 한 번 덜 들어요.','수정 요청 한 번과 변환 한 번이 서로 같아요.','수정 두 번을 줄이고 변환 한 번을 추가했어요.','수정 세 번을 줄이고 변환 한 번을 추가했어요.'][i]
+  $('saving').classList.toggle('neutral',i<2)
+  $('saving').textContent=i>1?'요청 '+(i-1)+'회 감소':i===1?'횟수 동일':'요청 1회 증가'
+ })
+}
+</script></body>
+</html>
