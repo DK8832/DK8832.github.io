@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-xMwQCZuiG+Ogoxyo8q6DdUJkPNS/OfOXiwgWvTqVnQ4='; script-src 'sha256-wmeylc9GdFCKPU/2z3ua6pxEPKVX3LY3A1cWt80lMgc='; img-src data:; connect-src https://thereby-canal-improved-relative.trycloudflare.com https://goreundap-astra-bridge-8832.iseo0428.chatgpt.site; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-xMwQCZuiG+Ogoxyo8q6DdUJkPNS/OfOXiwgWvTqVnQ4='; script-src 'sha256-BDPgPvAcGlKYh+azUZTMHNzyvLRuMIVkSMkUVLTHZ9U='; img-src data:; connect-src https://thereby-canal-improved-relative.trycloudflare.com https://goreundap-astra-bridge-8832.iseo0428.chatgpt.site; base-uri 'none'; form-action 'none'">
 <title>고른답 · AI 프롬프트 만들기</title>
 
 
@@ -166,7 +166,7 @@ summary{cursor:pointer;color:#485aac;font-size:14px;font-weight:650}
 <body>
 <header><a class="brand" href="./index.html" aria-label="고른답 홈"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#414fea"/><g stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M9 11h18M9 18h18M9 25h11"/></g><circle cx="26.8" cy="25" r="2.2" fill="#adffcb"/></svg>고른답</a>
 <span id="server" role="status">연결 확인 중</span></header>
-<main><div class="preview" id="guest" role="status"><span id="guestTitle">GPT 연결과 남은 횟수를 확인하고 있어요</span><small id="guestNote"></small><button type="button" id="retryGPT" hidden>다시 연결</button><button id="basic" type="button" hidden>기기 내 기본 변환</button></div>
+<main><div class="preview" id="guest" role="status" hidden><span id="guestTitle">GPT 연결을 확인하고 있어요</span><small id="guestNote"></small><button type="button" id="retryGPT" hidden>다시 연결</button><button id="basic" type="button" hidden>기기 내 기본 변환</button></div>
 <h1>평소 쓰는 말을 <span>전문가용 프롬프트로</span></h1>
 <p class="intro">원하는 일을 편하게 적으세요. 다른 AI에 바로 붙여 넣을 수 있는 질문으로 바꿔 드려요.</p>
 <section aria-label="프롬프트 변환">
@@ -702,20 +702,20 @@ const routes=["https://thereby-canal-improved-relative.trycloudflare.com","https
 const retry=$('retryGPT'),basic=$('basic'),guest=$('guest')
 const guide='변환 시 운영자의 서버를 거쳐 GPT에 전송됩니다. 개인정보와 비밀은 입력하지 마세요.'
 function state(d){
- const used=d&&d.used, empty=d&&d.left===0
- online=!!(d&&d.ready&&!empty&&!used)
- issue=online?'':empty?'공개 체험 종료':used?'체험 제한':d?'GPT 서버 준비 중':'GPT에 연결할 수 없음'
+ online=!!(d&&d.ready)
+ issue=online?'':d?'GPT 서버 준비 중':'GPT에 연결할 수 없음'
  $('server').className=online?'ready':''
  $('server').textContent=online?'GPT-6.3 Astra 연결됨':issue
- $('guestTitle').textContent=d?'남은 AI 변환 '+d.left+'회 / 전체 5회':issue
- $('guestNote').textContent=online?(d.busy?'다른 사용자가 변환 중이에요. 잠시 후 시도해 주세요.':'공개 체험판 · 같은 와이파이에서도 사용 가능'):empty?'AI 변환 5회를 모두 사용했어요. 기기 내 기본 변환은 계속 쓸 수 있어요.':used?'현재 체험할 수 없어요. 연결을 다시 확인해 주세요.':d?'AI 서버가 준비되지 않았습니다. 잠시 후 다시 연결해 주세요.':navigator.onLine===false?'인터넷 연결을 확인해 주세요.':'화면은 열렸지만 AI 서버에 닿지 않았어요. 연결을 다시 확인하거나 다른 네트워크에서 열어 주세요.'
+ guest.hidden=online&&!d.busy
+ $('guestTitle').textContent=online?'다른 사용자가 변환 중이에요. 잠시 후 시도해 주세요.':issue
+ $('guestNote').textContent=online?'':d?'잠시 후 다시 연결해 주세요.':navigator.onLine===false?'인터넷 연결을 확인해 주세요.':'AI 서버에 닿지 않았어요. 다시 연결해 주세요.'
  $('guide').textContent=online?guide:'기기 내 기본 변환은 GPT를 사용하지 않으며 입력을 전송하지 않아요.'
  guest.classList.toggle('notice',!online)
- retry.hidden=online||empty
+ retry.hidden=online
  retry.disabled=false
  retry.textContent='다시 연결'
- if(!job)caption(online?'프롬프트로 변환':used||empty?'기기 내 기본 변환':'GPT 연결 다시 시도')
- basic.hidden=online||!!used||!!empty
+ if(!job)caption(online?'프롬프트로 변환':'GPT 연결 다시 시도')
+ basic.hidden=online
 }
 async function probe(endpoint){
  const controller=new AbortController()
@@ -724,7 +724,7 @@ async function probe(endpoint){
   const r=await fetch(endpoint+'/status',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
   if(!r.ok)throw Error()
   const d=await r.json()
-  if(d.app!=='goreundap-2'||typeof d.ready!=='boolean'||typeof d.used!=='boolean'||!Number.isInteger(d.left)||d.left<0||d.left>5)throw Error()
+  if(d.app!=='goreundap-2'||typeof d.ready!=='boolean')throw Error()
   return {endpoint,d}
  }finally{clearTimeout(timeout)}
 }
@@ -757,7 +757,7 @@ function basicConvert(){
  if(!raw.value.trim()){raw.focus();return info('먼저 질문을 적어 주세요.',true)}
  if(updated&&!confirm('직접 수정한 프롬프트를 새 결과로 바꿀까요?'))return
  show(engine.local({raw:raw.value.trim(),context:'',goal:'auto'}).prompt,false)
- allowCopy();info('이 결과는 기기에서 만들었어요. GPT 체험 횟수는 차감되지 않아요.')
+ allowCopy();info('이 결과는 기기에서 만들었어요.')
 }
 basic.addEventListener('click',basicConvert)
 
@@ -890,7 +890,7 @@ async function convert(){
   if(job!==controller)return
   const reason=error instanceof SyntaxError||error instanceof TypeError?'AI에 연결할 수 없어요.':
     error.message==='입력한 숫자나 단위가 빠졌어요.'?'숫자와 단위가 원문 표기와 일치하는지 확인하기 어려워요.':error.message
-  info((error.name==='AbortError'?'응답 시간이 길어 연결이 종료됐어요.':reason)+' 입력은 유지했어요. 남은 횟수를 확인해 주세요.',true)
+  info((error.name==='AbortError'?'응답 시간이 길어 연결이 종료됐어요.':reason)+' 입력은 유지했어요. 잠시 후 다시 시도해 주세요.',true)
  }finally{if(job===controller){stop();status()}}
 }
 raw.addEventListener('input',()=>{
