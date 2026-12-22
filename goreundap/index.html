@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-juFaHHepgJZJDduvlJYRHFxG7PF4II0K+iIpwx3kHPg='; script-src 'sha256-xERPJ4udFXMiE+6SKeOkKsAY8h3CMNvnNu38oULC7zA='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-8Ru7krA0LCUZVcYoEBFR+w5XOMmvOvDTDlrxqLsqLfM='; script-src 'sha256-7rQHTsNcz5rHjrH0v1VkrE5NQaiZ4syjboPauH7fYDU='; img-src data:; connect-src https://thereby-canal-improved-relative.trycloudflare.com; base-uri 'none'; form-action 'none'">
 <title>고른답 · AI 프롬프트 만들기</title>
 
 
 
 
-<style>*{box-sizing:border-box}
+<meta name="robots" content="noindex,nofollow"><style>*{box-sizing:border-box}
 :root{font:16px/1.6 -apple-system,BlinkMacSystemFont,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#172139;letter-spacing:-.025em;--blue:#414ce0;--muted:#67738b;--line:#e0e4ee}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#eaefff 0%,transparent 56%),#f6f8fc;word-break:keep-all}
 header,main{width:min(90%,1110px);margin:auto}
@@ -160,17 +160,18 @@ summary{cursor:pointer;color:#485aac;font-size:14px;font-weight:650}
 #why:focus-visible{outline:3px solid #8596fa;outline-offset:4px}
 #why svg{flex-shrink:0}
 @media(max-width:760px){.learn{margin:0 auto}#why{font-size:13px;gap:6px;padding:10px 12px}}
-</style></head>
+
+.preview{width:fit-content;max-width:100%;margin:10px auto 0;background:#e6eaff;border:1px solid #cbd3ff;padding:9px 17px;color:#2937b0;text-align:center;font-size:16px;line-height:1.5;font-weight:740;border-radius:16px}.preview+h1{margin-top:18px}.preview small{display:block;font-size:13px;font-weight:600;color:#485477}</style></head>
 <body>
 <header><a class="brand" href="./index.html" aria-label="고른답 홈"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#414fea"/><g stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M9 11h18M9 18h18M9 25h11"/></g><circle cx="26.8" cy="25" r="2.2" fill="#adffcb"/></svg>고른답</a>
 <span id="server" role="status">연결 확인 중</span></header>
-<main>
+<main><div class="preview" id="guest" role="status">남은 AI 변환 횟수 확인 중</div>
 <h1>평소 쓰는 말을 <span>전문가용 프롬프트로</span></h1>
 <p class="intro">원하는 일을 편하게 적으세요. 다른 AI에 바로 붙여 넣을 수 있는 질문으로 바꿔 드려요.</p>
 <section aria-label="프롬프트 변환">
 <div class="panel">
-<div class="heading"><label for="raw">내가 쓴 질문</label><span id="count">0 / 6,500</span></div>
-<textarea id="raw" autofocus maxlength="6500" placeholder="예를 들어&#10;내일 첫 면접인데 카페 알바밖에 안 해봤어. 뭐 준비하지?" aria-describedby="guide"></textarea>
+<div class="heading"><label for="raw">내가 쓴 질문</label><span id="count">0 / 1,500</span></div>
+<textarea id="raw" autofocus maxlength="1500" placeholder="예를 들어&#10;내일 첫 면접인데 카페 알바밖에 안 해봤어. 뭐 준비하지?" aria-describedby="guide"></textarea>
 <div class="foot"><button id="convert" type="button"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m10 3 2.3 6.7L19 12l-6.7 2.3L10 21l-2.3-6.7L1 12l6.7-2.3L10 3ZM19 2v6m-3-3h6M20 17v5m-2.5-2.5h5"/></svg><span>프롬프트로 변환</span></button></div>
 </div>
 <div class="panel output" id="result">
@@ -204,7 +205,10 @@ summary{cursor:pointer;color:#485aac;font-size:14px;font-weight:650}
 <div id="signals"></div></details>
 </div>
 </article>
-
+<footer class="learn"><a href="./why.html" id="why" target="_blank" rel="noopener noreferrer" aria-label="프롬프트를 개선해야 하는 이유 (새 탭)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 16v-3m6 3V9m6 7v-5M4 9l6-5 5 2 5-4"/></svg>
+프롬프트를 개선해야 하는 이유
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></footer>
 <noscript>JavaScript를 켠 다음 페이지를 다시 열어 주세요.</noscript>
 </main>
 <script>// 브라우저에서는 일반 스크립트로, Node에서는 import로 불러온다.
@@ -694,16 +698,16 @@ function copyCaption(s){$('copy').querySelector('span').textContent=s}
 function allowCopy(){ $('copy').disabled=!!job||!output.value.trim() }
 function state(){
  $('server').className=online?'ready':''
- $('server').textContent=online?'AI 연결됨':'오프라인 시연'
- $('guide').textContent=online?'변환할 때만 입력을 AI에 보냅니다. 민감한 정보는 빼 주세요.':'인터넷 없이 기기에서 변환합니다. 실제 AI 요청은 전송되지 않습니다.'
+ $('server').textContent=online?'GPT-6.3 Astra 연결됨':'기기 내 변환'
+ $('guide').textContent=online?'변환 시 운영자의 서버를 거쳐 AI에 전송됩니다. 개인정보와 비밀은 입력하지 마세요.':'기기 내 기본 변환만 사용할 수 있습니다. 입력은 전송되지 않습니다.'
 }
 async function status(){
- if(false){
+ if(location.protocol==='https:'||location.protocol==='http:'){
   try{
-   const r=await fetch('/status',{signal:AbortSignal.timeout(4000)})
+   const r=await fetch('https://thereby-canal-improved-relative.trycloudflare.com/status',{signal:AbortSignal.timeout(4000)})
    const d=await r.json()
-   online=!!(r.ok&&d.ready&&d.app==='goreundap-2')
-  }catch{online=false}
+   $('guest').textContent='남은 AI 변환 '+d.left+'회 / 전체 5회';const note=document.createElement('small');note.textContent=d.used?'이 IP는 1회를 사용했어요 · 기기 내 변환 가능':d.left?'공개 체험판 · 공인 IP당 1회':'체험 종료 · 기기 내 변환 가능';$('guest').append(note);online=!!(r.ok&&d.ready&&d.app==='goreundap-2')
+  }catch{online=false;$('guest').textContent='GPT 연결 불가 · 다른 네트워크에서 다시 시도하세요'}
  }
  state()
 }
@@ -795,7 +799,7 @@ function show(value,ai){
  output.scrollTop=0
  output.readOnly=false
  base=raw.value.trim();updated=false
- $('badge').textContent=ai?'AI 변환 완료':'기기 내 기본 변환'
+ $('badge').textContent=ai?'Astra 변환 완료':'기기 내 기본 변환'
  $('badge').classList.toggle('local',!ai)
  updateImpact()
  if(innerWidth<=760)$('result').scrollIntoView({block:'nearest'})
@@ -823,7 +827,7 @@ async function convert(){
   if(!online){show(engine.local(x).prompt,false);info('AI 연결 없이 기본 문구를 적용했어요.');return}
   if(/01[016789][ -]?\d{3,4}[ -]?\d{4}|\d{6}-[1-4]\d{6}|[\w.-]+@[\w.-]+\.\w+/.test(x.raw)&&!confirm('개인정보로 보이는 내용이 있습니다. 이대로 AI에 전송할까요?')){info('전송을 취소했어요.');return}
   const request=engine.compile(x)
-  const res=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:request}),signal:AbortSignal.any([controller.signal,AbortSignal.timeout(425000)])})
+  const res=await fetch('https://thereby-canal-improved-relative.trycloudflare.com/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({raw:x.raw}),signal:AbortSignal.any([controller.signal,AbortSignal.timeout(425000)])})
   const data=await res.json()
   if(job!==controller)return
   if(!res.ok||!data.answer)throw Error(data.error||'AI 응답을 받지 못했어요.')
@@ -836,10 +840,10 @@ async function convert(){
     error.message==='입력한 숫자나 단위가 빠졌어요.'?'숫자와 단위가 원문 표기와 일치하는지 확인하기 어려워요.':error.message
   try{show(engine.local(x).prompt,false);info(reason+' 대신 기기 내 기본 변환을 표시합니다.',true)}
   catch{info('변환을 완료하지 못했어요. 원문을 확인한 뒤 다시 시도해 주세요.',true)}
- }finally{if(job===controller)stop()}
+ }finally{if(job===controller){stop();status()}}
 }
 raw.addEventListener('input',()=>{
- $('count').textContent=raw.value.length.toLocaleString('ko-KR')+' / 6,500'
+ $('count').textContent=raw.value.length.toLocaleString('ko-KR')+' / 1,500'
  if(base&&base!==raw.value.trim()){
   if(!updated){output.value='';output.readOnly=true;base='';$('badge').textContent='';info('')}
   else{info('입력이 바뀌었습니다. 직접 수정한 결과는 그대로 두었어요.');$('badge').textContent='수정한 프롬프트'}
@@ -860,6 +864,6 @@ $('copy').addEventListener('click',async()=>{
  copyTimer=setTimeout(()=>{copyCaption('프롬프트 복사');$('copy').classList.remove('success')},1800)
 })
 status()
-}
-</script></body>
+setInterval(()=>{if(!document.hidden&&!job)status()},12000)
+}</script></body>
 </html>
