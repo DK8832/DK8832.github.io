@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-8Ru7krA0LCUZVcYoEBFR+w5XOMmvOvDTDlrxqLsqLfM='; script-src 'sha256-7rQHTsNcz5rHjrH0v1VkrE5NQaiZ4syjboPauH7fYDU='; img-src data:; connect-src https://thereby-canal-improved-relative.trycloudflare.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-xMwQCZuiG+Ogoxyo8q6DdUJkPNS/OfOXiwgWvTqVnQ4='; script-src 'sha256-wmeylc9GdFCKPU/2z3ua6pxEPKVX3LY3A1cWt80lMgc='; img-src data:; connect-src https://thereby-canal-improved-relative.trycloudflare.com https://goreundap-astra-bridge-8832.iseo0428.chatgpt.site; base-uri 'none'; form-action 'none'">
 <title>고른답 · AI 프롬프트 만들기</title>
 
 
@@ -161,11 +161,12 @@ summary{cursor:pointer;color:#485aac;font-size:14px;font-weight:650}
 #why svg{flex-shrink:0}
 @media(max-width:760px){.learn{margin:0 auto}#why{font-size:13px;gap:6px;padding:10px 12px}}
 
-.preview{width:fit-content;max-width:100%;margin:10px auto 0;background:#e6eaff;border:1px solid #cbd3ff;padding:9px 17px;color:#2937b0;text-align:center;font-size:16px;line-height:1.5;font-weight:740;border-radius:16px}.preview+h1{margin-top:18px}.preview small{display:block;font-size:13px;font-weight:600;color:#485477}</style></head>
+.preview{width:fit-content;max-width:100%;margin:10px auto 0;background:#e6eaff;border:1px solid #cbd3ff;padding:9px 17px;color:#2937b0;text-align:center;font-size:16px;line-height:1.5;font-weight:740;border-radius:16px}.preview+h1{margin-top:18px}.preview small{display:block;font-size:13px;font-weight:600;color:#485477}
+.preview{padding:8px 16px;line-height:1.55}.preview small{font-size:14px}.preview.notice{background:#fff8ea;border-color:#f2ddad;color:#754912}.preview.notice small{max-width:560px;color:#644e38}.preview button{width:auto;display:inline-flex;min-height:34px;padding:4px 14px;margin:8px 4px 2px;font-size:14px;border-radius:9px}.preview #basic{background:#fff;color:#3343c4;border:1px solid #c8cff5}.preview button:disabled{opacity:.6}#server{text-align:right;font-size:14px}#guestNote{word-break:keep-all}@media(max-width:430px){#server{max-width:185px}.preview{padding:8px 12px}}</style></head>
 <body>
 <header><a class="brand" href="./index.html" aria-label="고른답 홈"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#414fea"/><g stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M9 11h18M9 18h18M9 25h11"/></g><circle cx="26.8" cy="25" r="2.2" fill="#adffcb"/></svg>고른답</a>
 <span id="server" role="status">연결 확인 중</span></header>
-<main><div class="preview" id="guest" role="status">남은 AI 변환 횟수 확인 중</div>
+<main><div class="preview" id="guest" role="status"><span id="guestTitle">GPT 연결과 남은 횟수를 확인하고 있어요</span><small id="guestNote"></small><button type="button" id="retryGPT" hidden>다시 연결</button><button id="basic" type="button" hidden>기기 내 기본 변환</button></div>
 <h1>평소 쓰는 말을 <span>전문가용 프롬프트로</span></h1>
 <p class="intro">원하는 일을 편하게 적으세요. 다른 AI에 바로 붙여 넣을 수 있는 질문으로 바꿔 드려요.</p>
 <section aria-label="프롬프트 변환">
@@ -183,7 +184,7 @@ summary{cursor:pointer;color:#485aac;font-size:14px;font-weight:650}
 <div class="foot"><button id="copy" type="button" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg><span>프롬프트 복사</span></button></div>
 </div>
 </section>
-<div class="info"><span id="guide"></span><span id="message" role="status"></span></div>
+<div class="info"><span id="guide">변환 시 운영자의 서버를 거쳐 GPT에 전송됩니다. 개인정보와 비밀은 입력하지 마세요.</span><span id="message" role="status"></span></div>
 <article id="impact" hidden aria-label="프롬프트 개선 결과">
 <div class="deltaBox">
 <div class="value">
@@ -696,27 +697,76 @@ function info(s,warn=false){$('message').textContent=s;$('message').classList.to
 function caption(s){$('convert').querySelector('span').textContent=s}
 function copyCaption(s){$('copy').querySelector('span').textContent=s}
 function allowCopy(){ $('copy').disabled=!!job||!output.value.trim() }
-function state(){
+let checking=null, active='', issue='', waitTimer=0
+const routes=["https://thereby-canal-improved-relative.trycloudflare.com","https://goreundap-astra-bridge-8832.iseo0428.chatgpt.site"]
+const retry=$('retryGPT'),basic=$('basic'),guest=$('guest')
+const guide='변환 시 운영자의 서버를 거쳐 GPT에 전송됩니다. 개인정보와 비밀은 입력하지 마세요.'
+function state(d){
+ const used=d&&d.used, empty=d&&d.left===0
+ online=!!(d&&d.ready&&!empty&&!used)
+ issue=online?'':empty?'공개 체험 종료':used?'체험 제한':d?'GPT 서버 준비 중':'GPT에 연결할 수 없음'
  $('server').className=online?'ready':''
- $('server').textContent=online?'GPT-6.3 Astra 연결됨':'기기 내 변환'
- $('guide').textContent=online?'변환 시 운영자의 서버를 거쳐 AI에 전송됩니다. 개인정보와 비밀은 입력하지 마세요.':'기기 내 기본 변환만 사용할 수 있습니다. 입력은 전송되지 않습니다.'
+ $('server').textContent=online?'GPT-6.3 Astra 연결됨':issue
+ $('guestTitle').textContent=d?'남은 AI 변환 '+d.left+'회 / 전체 5회':issue
+ $('guestNote').textContent=online?(d.busy?'다른 사용자가 변환 중이에요. 잠시 후 시도해 주세요.':'공개 체험판 · 같은 와이파이에서도 사용 가능'):empty?'AI 변환 5회를 모두 사용했어요. 기기 내 기본 변환은 계속 쓸 수 있어요.':used?'현재 체험할 수 없어요. 연결을 다시 확인해 주세요.':d?'AI 서버가 준비되지 않았습니다. 잠시 후 다시 연결해 주세요.':navigator.onLine===false?'인터넷 연결을 확인해 주세요.':'화면은 열렸지만 AI 서버에 닿지 않았어요. 연결을 다시 확인하거나 다른 네트워크에서 열어 주세요.'
+ $('guide').textContent=online?guide:'기기 내 기본 변환은 GPT를 사용하지 않으며 입력을 전송하지 않아요.'
+ guest.classList.toggle('notice',!online)
+ retry.hidden=online||empty
+ retry.disabled=false
+ retry.textContent='다시 연결'
+ if(!job)caption(online?'프롬프트로 변환':used||empty?'기기 내 기본 변환':'GPT 연결 다시 시도')
+ basic.hidden=online||!!used||!!empty
 }
-async function status(){
- if(location.protocol==='https:'||location.protocol==='http:'){
-  try{
-   const r=await fetch('https://thereby-canal-improved-relative.trycloudflare.com/status',{signal:AbortSignal.timeout(4000)})
-   const d=await r.json()
-   $('guest').textContent='남은 AI 변환 '+d.left+'회 / 전체 5회';const note=document.createElement('small');note.textContent=d.used?'이 IP는 1회를 사용했어요 · 기기 내 변환 가능':d.left?'공개 체험판 · 공인 IP당 1회':'체험 종료 · 기기 내 변환 가능';$('guest').append(note);online=!!(r.ok&&d.ready&&d.app==='goreundap-2')
-  }catch{online=false;$('guest').textContent='GPT 연결 불가 · 다른 네트워크에서 다시 시도하세요'}
- }
- state()
+async function probe(endpoint){
+ const controller=new AbortController()
+ const timeout=setTimeout(()=>controller.abort(),6500)
+ try{
+  const r=await fetch(endpoint+'/status',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
+  if(!r.ok)throw Error()
+  const d=await r.json()
+  if(d.app!=='goreundap-2'||typeof d.ready!=='boolean'||typeof d.used!=='boolean'||!Number.isInteger(d.left)||d.left<0||d.left>5)throw Error()
+  return {endpoint,d}
+ }finally{clearTimeout(timeout)}
 }
+function findRoute(){
+ return new Promise(resolve=>{
+  let pending=routes.length,done=false
+  const order=active?[active,...routes.filter(r=>r!==active)]:routes
+  order.forEach((endpoint,i)=>setTimeout(async()=>{
+   if(done)return
+   try{const data=await probe(endpoint);if(!done){done=true;resolve(data)}}
+   catch{if(--pending===0&&!done)resolve(null)}
+  },i*600))
+ })
+}
+function status(manual=false){
+ if(checking)return checking
+ if(manual){retry.disabled=true;retry.textContent='연결 중…';$('server').textContent='GPT 확인 중'}
+ checking=findRoute().then(found=>{
+  active=found?found.endpoint:''
+  state(found&&found.d)
+  return online
+ }).finally(()=>{checking=null})
+ return checking
+}
+retry.addEventListener('click',()=>{if(!job)status(true)})
+window.addEventListener('online',()=>{if(!job)status()})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!job)status()})
+function basicConvert(){
+ if(job)return
+ if(!raw.value.trim()){raw.focus();return info('먼저 질문을 적어 주세요.',true)}
+ if(updated&&!confirm('직접 수정한 프롬프트를 새 결과로 바꿀까요?'))return
+ show(engine.local({raw:raw.value.trim(),context:'',goal:'auto'}).prompt,false)
+ allowCopy();info('이 결과는 기기에서 만들었어요. GPT 체험 횟수는 차감되지 않아요.')
+}
+basic.addEventListener('click',basicConvert)
+
 function stop(){
  if(!job)return
- clearInterval(timer);job.abort();job=null
+ clearInterval(timer);clearTimeout(waitTimer);job.abort();job=null
  raw.readOnly=false;output.readOnly=!output.value
  $('loading').hidden=true
- caption('프롬프트로 변환')
+ caption(online?'프롬프트로 변환':!basic.hidden?'GPT 연결 다시 시도':'기기 내 기본 변환')
  allowCopy()
 }
 function updateImpact(){
@@ -806,6 +856,7 @@ function show(value,ai){
 }
 async function convert(){
  if(job){stop();info('변환을 중단했어요.');return}
+ if(!online&&issue){if(!basic.hidden){await status(true);info(online?'GPT가 연결됐어요. 변환 버튼을 눌러 주세요.':issue,!online);return}return basicConvert()}
  const x={raw:raw.value.trim(),context:'',goal:'auto'}
  if(!x.raw){raw.focus();return info('먼저 질문을 적어 주세요.',true)}
  if(/(?:sk-[a-z0-9_-]{16,}|-----BEGIN .+PRIVATE KEY-----)/i.test(x.raw)){
@@ -817,17 +868,18 @@ async function convert(){
  allowCopy();info('')
  const start=Date.now()
  $('loading').hidden=false
- $('badge').textContent=''
+ $('badge').textContent=output.value?'이전 결과':''
  $('copy').classList.remove('success');copyCaption('프롬프트 복사')
  caption('변환 중단')
  timer=setInterval(()=>caption('변환 중단 · '+Math.floor((Date.now()-start)/1000)+'초'),1000)
  try{
-  if(!online)await status()
+  if(!online||checking)await status()
   if(job!==controller)return
-  if(!online){show(engine.local(x).prompt,false);info('AI 연결 없이 기본 문구를 적용했어요.');return}
+  if(!online){info(issue,true);return}
   if(/01[016789][ -]?\d{3,4}[ -]?\d{4}|\d{6}-[1-4]\d{6}|[\w.-]+@[\w.-]+\.\w+/.test(x.raw)&&!confirm('개인정보로 보이는 내용이 있습니다. 이대로 AI에 전송할까요?')){info('전송을 취소했어요.');return}
-  const request=engine.compile(x)
-  const res=await fetch('https://thereby-canal-improved-relative.trycloudflare.com/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({raw:x.raw}),signal:AbortSignal.any([controller.signal,AbortSignal.timeout(425000)])})
+  const target=active
+  waitTimer=setTimeout(()=>controller.abort(),97000)
+  const res=await fetch(target+'/ask',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({raw:x.raw}),signal:controller.signal})
   const data=await res.json()
   if(job!==controller)return
   if(!res.ok||!data.answer)throw Error(data.error||'AI 응답을 받지 못했어요.')
@@ -838,8 +890,7 @@ async function convert(){
   if(job!==controller)return
   const reason=error instanceof SyntaxError||error instanceof TypeError?'AI에 연결할 수 없어요.':
     error.message==='입력한 숫자나 단위가 빠졌어요.'?'숫자와 단위가 원문 표기와 일치하는지 확인하기 어려워요.':error.message
-  try{show(engine.local(x).prompt,false);info(reason+' 대신 기기 내 기본 변환을 표시합니다.',true)}
-  catch{info('변환을 완료하지 못했어요. 원문을 확인한 뒤 다시 시도해 주세요.',true)}
+  info((error.name==='AbortError'?'응답 시간이 길어 연결이 종료됐어요.':reason)+' 입력은 유지했어요. 남은 횟수를 확인해 주세요.',true)
  }finally{if(job===controller){stop();status()}}
 }
 raw.addEventListener('input',()=>{
@@ -864,6 +915,6 @@ $('copy').addEventListener('click',async()=>{
  copyTimer=setTimeout(()=>{copyCaption('프롬프트 복사');$('copy').classList.remove('success')},1800)
 })
 status()
-setInterval(()=>{if(!document.hidden&&!job)status()},12000)
+setInterval(()=>{if(!document.hidden&&!job)status()},20000)
 }</script></body>
 </html>
