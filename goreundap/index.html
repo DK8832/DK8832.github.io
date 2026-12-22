@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 20624)
-Total output lines: 865
-
 <!doctype html>
 <html lang="ko">
 <head>
@@ -415,7 +412,33 @@ function detail(x,k) {
   if (k==='message' && /거절|사양|못\s*(?:가|갈)|불참/.test(s))
     return '상대의 제안에 감사를 전한 뒤 뜻이 모호해지지 않게 거절해 주세요. 없는 사유나 다음 약속을 만들지 말고 보낼 글만 보여 주세요.'
   if (k==='edit' && /요약|줄여/.test(s))
-    return '핵심 주장과 그 근거를 묶어 짧게 정리해 주세요. 결론을 바꿀 수 있는 조건, 예…624 tokens truncated… CTX='⟦추가조건⟧'
+    return '핵심 주장과 그 근거를 묶어 짧게 정리해 주세요. 결론을 바꿀 수 있는 조건, 예외, 기한과 수치는 남기고 원문에 없는 평가를 섞지 마세요.'
+  if (k==='travel' && /도보|뚜벅|대중교통|차(?:는|가)?\s*없/.test(s))
+    return '서로 가까운 장소를 묶고 구간별 이동 수단과 걷는 시간, 환승 여유를 포함해 주세요. 막차나 휴무에 걸릴 만한 곳은 확인할 점과 대체 동선을 함께 알려 주세요.'
+  if (k==='choice' && /노트북|컴퓨터|PC\b/i.test(s))
+    return '주로 실행할 작업을 기준으로 필요한 메모리와 그래픽 성능을 가늠해 주세요. 예산 안에서 성능, 무게, 배터리와 추가 비용을 같은 기준으로 비교하고 추천이 달라지는 사용 조건을 짚어 주세요.'
+  return profiles[k][1]
+}
+function local(value) {
+  const x=input(value), k=topic(x), p=profiles[k]
+  const opening=simpleRequest(x.raw,k)
+  const limited=/(?:만\s*(?:써|보여|추천|출력|보내|알려)|설명\s*(?:없이|제외)|정답만|답만|출처.{0,6}(?:빼|제외|금지))/.test(x.raw+x.context)
+  const specific=limited?'원하는 내용만 제시하고 위 조건에 맞는지 확인한 뒤 불필요한 설명은 빼 주세요.':detail(x,k)
+  const lead=goals[x.goal] || p[0]
+  const parts=[]
+  if (opening) parts.push(opening)
+  else parts.push(lead, '제가 드리는 요청과 자료입니다.\n'+x.raw)
+  if (x.context) parts.push('함께 반영할 상황과 조건입니다.\n'+x.context)
+  if (opening && goals[x.goal] && goalTopic[x.goal]!==k) parts.push(lead)
+  if ((x.goal==='learn'||x.goal==='write') && k!==goalTopic[x.goal] && ['choice','plan','science','general','product','decision'].includes(k)) {
+    parts.push(profiles[goalTopic[x.goal]][1])
+  } else parts.push(specific)
+  if (!limited && ['travel','choice','menu','source','market'].includes(k) && /가격|시세|최신|요즘|현재|구매|방문|여행|휴무|출처|예산|만원/.test(x.raw+x.context) && !/검색\s*(없이|금지|하지)|출처\s*(없이|제외)|자료만/.test(x.raw+x.context))
+    parts.push('시점에 따라 바뀌는 정보는 직접 확인한 날짜와 출처를 적고, 확인하지 못했다면 그 점을 밝혀 주세요.')
+  if(/예시|예를 들면|예문|샘플/.test(x.raw+x.context)&&!limited)parts.push('제가 제시한 예가 있다면 그 표현 방식과 구분 기준을 맞추고, 예시 속 정보를 다른 대상의 사실로 쓰지 마세요.')
+  return {prompt:parts.join('\n\n'),changes:[],questions:[]}
+}
+const RAW='⟦입력원문⟧', CTX='⟦추가조건⟧'
 const verbatim = text => text.length>280 || /\n|\x60{3}|(?:예시|샘플|예문|입력\s*예)\s*[:：]|(?:=>|→)/.test(text)
 function compile(value) {
   const x=input(value), k=topic(x)
